@@ -3,6 +3,9 @@ import SwiftSyntaxBuilder
 import Type_Algebra_Syntax
 
 public enum Derivation {
+}
+
+extension Derivation {
     private enum Effect: String, CaseIterable { case optional, result, sequential }
     private static func expression(_ type: Type.Syntax.Expression, value: String, parameter: String, effect: Effect) throws -> String {
         try Type.Syntax.Traversal.interpret(
