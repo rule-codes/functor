@@ -35,9 +35,11 @@ public enum Derivation {
                 case .optional:
                     return "({ () -> \(target)? in " + parts.enumerated().map { "guard let \(names[$0.offset]) = \($0.element) else { return nil }" }.joined(separator: "\n")
                         + "\nreturn .some(\(tuple(names))) })()"
+
                 case .result:
                     return "Result<\(target), Failure> { () throws(Failure) in " + parts.enumerated().map { "let \(names[$0.offset]) = try (\($0.element)).get()" }.joined(separator: "\n")
                         + "\nreturn \(tuple(names)) }"
+
                 case .sequential: return tuple(parts)
                 }
             }
@@ -81,9 +83,11 @@ public enum Derivation {
                 switch effect {
                 case .optional:
                     return expressions.enumerated().map { "guard let field\($0.offset) = \($0.element) else { return nil }" }.joined(separator: "\n") + "\nreturn .some(\(result))"
+
                 case .result:
                     return "return Result<\(target), Failure> { () throws(Failure) in\n" + expressions.enumerated().map { "let field\($0.offset) = try (\($0.element)).get()" }.joined(separator: "\n")
                         + "\nreturn \(result)\n}"
+
                 case .sequential:
                     return expressions.enumerated().map { "let field\($0.offset) = \($0.element)" }.joined(separator: "\n") + "\nreturn \(result)"
                 }
