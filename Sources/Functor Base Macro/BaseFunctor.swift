@@ -1,5 +1,3 @@
-@_exported import Functor_Macro
-
 @attached(member, names: arbitrary)
 public macro FunctorBase() =
     #externalMacro(

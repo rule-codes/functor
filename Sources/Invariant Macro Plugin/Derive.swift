@@ -1,6 +1,6 @@
-import Invariant_Macro_Core
 import SwiftSyntax
 import SwiftSyntaxMacros
+import Type_Algebra_Syntax
 
 struct Derive: MemberMacro {}
 
@@ -10,7 +10,7 @@ extension Derive {
         providingMembersOf declaration: some DeclGroupSyntax,
         conformingTo protocols: [TypeSyntax],
         in context: some MacroExpansionContext
-    ) throws -> [DeclSyntax] {
+    ) throws(Type.Failure) -> [DeclSyntax] {
         try Derivation.members(of: declaration)
     }
 }

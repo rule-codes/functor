@@ -1,5 +1,5 @@
 import Algebra_Test_Support
-import Functor_Macro
+import Functor
 import Testing
 
 @Functor private struct Nested<A> {

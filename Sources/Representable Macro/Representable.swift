@@ -1,4 +1,3 @@
-@_exported import Finite_Macro
 @attached(peer, names: suffixed(Index))
 @attached(member, names: named(Index), named(index), named(tabulate), named(values))
 public macro Representable() = #externalMacro(module: "Representable_Macro_Plugin", type: "Derive")
