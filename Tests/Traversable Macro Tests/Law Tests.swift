@@ -1,4 +1,4 @@
-import Foldable_Macro
+import Foldable
 import Functor
 import Testing
 import Traversable_Macro

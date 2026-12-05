@@ -33,7 +33,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Traversable Macro"),
                 .target(name: "Functor"),
-                .product(name: "Foldable Macro", package: "foldable"),
+                .product(name: "Foldable", package: "foldable"),
             ]
         ),
         .target(
