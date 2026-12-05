@@ -1,4 +1,4 @@
-import Functor_Macro
+import Functor
 import Testing
 
 @Functor

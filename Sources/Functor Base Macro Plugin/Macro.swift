@@ -1,4 +1,3 @@
-import Functor_Base_Macro_Core
 import SwiftSyntax
 import SwiftSyntaxMacros
 
@@ -10,7 +9,7 @@ extension Macro {
         providingMembersOf declaration: some DeclGroupSyntax,
         conformingTo _: [TypeSyntax],
         in _: some MacroExpansionContext
-    ) throws -> [DeclSyntax] {
+    ) throws(MacroExpansionErrorMessage) -> [DeclSyntax] {
         guard let declaration = declaration.as(EnumDeclSyntax.self) else {
             throw MacroExpansionErrorMessage(
                 "@FunctorBase applies to an enum declaration only."

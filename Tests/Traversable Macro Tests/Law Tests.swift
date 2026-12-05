@@ -1,5 +1,5 @@
 import Foldable_Macro
-import Functor_Macro
+import Functor
 import Testing
 import Traversable_Macro
 

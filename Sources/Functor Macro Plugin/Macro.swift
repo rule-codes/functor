@@ -1,4 +1,3 @@
-import Functor_Macro_Core
 import SwiftSyntax
 import SwiftSyntaxMacros
 
@@ -10,7 +9,7 @@ extension Macro {
         providingMembersOf declaration: some DeclGroupSyntax,
         conformingTo _: [TypeSyntax],
         in _: some MacroExpansionContext
-    ) throws -> [DeclSyntax] {
+    ) throws(MacroExpansionErrorMessage) -> [DeclSyntax] {
         if let enumeration = declaration.as(EnumDeclSyntax.self) {
             return Derivation.expansion(of: enumeration)
         }

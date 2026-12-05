@@ -7,11 +7,10 @@ let package = Package(
     name: "functor",
     platforms: [.macOS(.v27), .iOS(.v27), .tvOS(.v27), .watchOS(.v27), .visionOS(.v27)],
     products: [
-        .library(name: "Representable Macro", targets: ["Representable Macro"]),
-        .library(name: "Traversable Macro", targets: ["Traversable Macro"]),
-        .library(name: "Traversal Support", targets: ["Traversal Support"]),
-        .library(name: "Invariant Macro", targets: ["Invariant Macro"]),
-        .library(name: "Functor Macro", targets: ["Functor Macro"]),
+        .library(name: "Functor Representable Macro", targets: ["Representable Macro"]),
+        .library(name: "Functor Traversable Macro", targets: ["Traversable Macro"]),
+        .library(name: "Functor Invariant Macro", targets: ["Invariant Macro"]),
+        .library(name: "Functor", targets: ["Functor"]),
         .library(name: "Functor Base Macro", targets: ["Functor Base Macro"]),
     ],
     dependencies: [
@@ -26,31 +25,25 @@ let package = Package(
             name: "Representable Macro Tests",
             dependencies: [
                 .target(name: "Representable Macro"),
-                .target(name: "Functor Macro"),
+                .target(name: "Functor"),
             ]
         ),
         .testTarget(
             name: "Traversable Macro Tests",
             dependencies: [
                 .target(name: "Traversable Macro"),
-                .target(name: "Functor Macro"),
+                .target(name: "Functor"),
                 .product(name: "Foldable Macro", package: "foldable"),
             ]
         ),
-        .testTarget(
-            name: "Algebra Consumer Tests",
-            dependencies: [
-                .product(name: "Cardinal", package: "cardinal"),
-                .target(name: "Algebra Consumer Fixtures"),
-            ]
-        ),
         .target(
-            name: "Algebra Consumer Fixtures",
+            name: "Functor Test Support",
             dependencies: [
-                .target(name: "Functor Macro"),
+                .target(name: "Functor"),
                 .target(name: "Traversable Macro"),
                 .target(name: "Representable Macro"),
-            ]
+            ],
+            path: "Tests/Support"
         ),
         .testTarget(
             name: "Invariant Macro Tests",
@@ -69,45 +62,34 @@ let package = Package(
         .macro(
             name: "Representable Macro Plugin",
             dependencies: [
-                .target(name: "Representable Macro Core"),
-                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-            ]
-        ),
-        .target(
-            name: "Representable Macro Core",
-            dependencies: [
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
                 .product(name: "Algebra Shape Macro Support", package: "algebra"),
+                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
             ]
         ),
         .target(
             name: "Traversable Macro",
             dependencies: [
                 .target(name: "Traversable Macro Plugin"),
-                .target(name: "Traversal Support"),
+                .target(name: "Functor"),
             ]
         ),
         .macro(
             name: "Traversable Macro Plugin",
             dependencies: [
-                .target(name: "Traversable Macro Core"),
-                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-            ]
-        ),
-        .target(
-            name: "Traversable Macro Core",
-            dependencies: [
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
                 .product(name: "Algebra Shape Macro Support", package: "algebra"),
+                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
             ]
         ),
-        .target(name: "Traversal Support", dependencies: []),
+        .target(
+            name: "Functor",
+            dependencies: [.target(name: "Functor Macro Plugin")]
+        ),
         .target(
             name: "Invariant Macro",
             dependencies: [
@@ -117,59 +99,38 @@ let package = Package(
         .macro(
             name: "Invariant Macro Plugin",
             dependencies: [
-                .target(name: "Invariant Macro Core"),
+                .product(name: "SwiftSyntax", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
+                .product(name: "Algebra Shape Macro Support", package: "algebra"),
                 .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-            ]
-        ),
-        .target(
-            name: "Invariant Macro Core",
-            dependencies: [
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
-                .product(name: "Algebra Shape Macro Support", package: "algebra"),
-            ]
-        ),
-        .target(
-            name: "Functor Macro Core",
-            dependencies: [
-                .product(name: "Algebra Shape Macro Support", package: "algebra"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
             ]
         ),
         .macro(
             name: "Functor Macro Plugin",
             dependencies: [
-                .target(name: "Functor Macro Core"),
+                .product(name: "Algebra Shape Macro Support", package: "algebra"),
+                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
                 .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
             ]
         ),
-        .target(
-            name: "Functor Macro",
-            dependencies: [.target(name: "Functor Macro Plugin")]
-        ),
+
         .testTarget(
-            name: "Functor Macro Tests",
+            name: "Functor Tests",
             dependencies: [
-                .product(name: "Algebra Test Support", package: "algebra"), .target(name: "Functor Macro"),
-            ]
-        ),
-        .target(
-            name: "Functor Base Macro Core",
-            dependencies: [
-                .product(name: "Algebra Shape Macro Support", package: "algebra"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
+                .product(name: "Algebra Test Support", package: "algebra"),
+                .product(name: "Cardinal", package: "cardinal"),
+                .target(name: "Functor"),
+                .target(name: "Functor Test Support"),
             ]
         ),
         .macro(
             name: "Functor Base Macro Plugin",
             dependencies: [
-                .target(name: "Functor Base Macro Core"),
+                .product(name: "Algebra Shape Macro Support", package: "algebra"),
+                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
                 .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
@@ -178,7 +139,8 @@ let package = Package(
         .target(
             name: "Functor Base Macro",
             dependencies: [
-                .target(name: "Functor Macro"), .target(name: "Functor Base Macro Plugin"),
+                .target(name: "Functor"),
+                .target(name: "Functor Base Macro Plugin"),
             ]
         ),
         .testTarget(

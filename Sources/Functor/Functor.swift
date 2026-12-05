@@ -1,3 +1,4 @@
+public enum Functor {}
 @attached(member, names: arbitrary)
 public macro Functor() =
     #externalMacro(

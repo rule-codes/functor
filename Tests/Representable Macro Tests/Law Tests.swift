@@ -1,4 +1,4 @@
-import Functor_Macro
+import Functor
 import Representable_Macro
 import Testing
 
