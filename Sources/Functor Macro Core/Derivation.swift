@@ -1,13 +1,13 @@
 public import SwiftSyntax
 import SwiftSyntaxBuilder
-import Type_Algebra_Syntax
+import Algebra_Shape_Macro_Support
 
 public enum Derivation {}
 
 extension Derivation {
     public static func expansion(of declaration: some DeclGroupSyntax) -> [DeclSyntax] {
         do {
-            return try Type.Syntax.Mapping.members(
+            return try Algebra.Shape.Syntax.Mapping.members(
                 of: declaration,
                 method: "map",
                 parameters: [.init("Mapped", forward: "transform")]

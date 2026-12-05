@@ -1,26 +1,26 @@
 public import SwiftSyntax
 import SwiftSyntaxBuilder
-import Type_Algebra_Syntax
+import Algebra_Shape_Macro_Support
 
 public enum Derivation {}
 
 extension Derivation {
-    private static func shape(of structure: StructDeclSyntax) throws -> (properties: Type.Syntax.Properties, element: String, access: String, labels: [String?]) {
-        let properties = Type.Syntax.Properties(structure)
+    private static func shape(of structure: StructDeclSyntax) throws -> (properties: Algebra.Shape.Syntax.Properties, element: String, access: String, labels: [String?]) {
+        let properties = Algebra.Shape.Syntax.Properties(structure)
         guard properties.diagnostics.isEmpty else {
-            throw Type.Failure(properties.diagnostics.joined(separator: "; "))
+            throw Algebra.Shape.Failure(properties.diagnostics.joined(separator: "; "))
         }
         let element: String
         if structure.genericParameterClause != nil {
-            element = try Type.Syntax.Product(structure, arity: 1, reconstructing: false).parameters[0]
+            element = try Algebra.Shape.Syntax.Product.init(structure, arity: Cardinal(1), memberwise: .waived).parameters[0]
         } else {
             guard let first = properties.fields.first else {
-                throw Type.Failure("@Representable requires an element type; use a generic parameter for an empty product")
+                throw Algebra.Shape.Failure("@Representable requires an element type; use a generic parameter for an empty product")
             }
             element = first.type.trimmedDescription
         }
-        guard properties.fields.allSatisfy({ $0.type.trimmedDescription == element && !(!$0.isMutable && $0.defaultValue != nil) }) else {
-            throw Type.Failure("@Representable requires homogeneous stored coordinates without initialized constants")
+        guard properties.fields.allSatisfy({ $0.type.trimmedDescription == element && !(!$0.isMutable && $0.initial != nil) }) else {
+            throw Algebra.Shape.Failure("@Representable requires homogeneous stored coordinates without initialized constants")
         }
         var labels: [String?] = properties.fields.map(\.name)
         if properties.hasCustomInitializer {
@@ -41,15 +41,15 @@ extension Derivation {
                     }
                 })
             else {
-                throw Type.Failure("@Representable requires a direct fieldwise initializer; validating or transforming construction needs a manual representation")
+                throw Algebra.Shape.Failure("@Representable requires a direct fieldwise initializer; validating or transforming construction needs a manual representation")
             }
             labels = constructor.signature.parameterClause.parameters.map { $0.firstName.text == "_" ? nil : $0.firstName.text }
         }
-        return (properties, element, Type.Syntax.Recursion.access(of: structure), labels)
+        return (properties, element, Algebra.Shape.Syntax.Recursion.access(of: structure), labels)
     }
 
     public static func members(of declaration: some DeclGroupSyntax) throws -> [DeclSyntax] {
-        guard let structure = declaration.as(StructDeclSyntax.self) else { throw Type.Failure("@Representable requires a fixed homogeneous product") }
+        guard let structure = declaration.as(StructDeclSyntax.self) else { throw Algebra.Shape.Failure("@Representable requires a fixed homogeneous product") }
         let shape = try shape(of: structure)
         let parameter = shape.element
         let fields = shape.properties.fields
@@ -85,7 +85,7 @@ extension Derivation {
         ]
     }
     public static func index(of declaration: some DeclSyntaxProtocol) throws -> [DeclSyntax] {
-        guard let structure = declaration.as(StructDeclSyntax.self) else { throw Type.Failure("@Representable requires a struct") }
+        guard let structure = declaration.as(StructDeclSyntax.self) else { throw Algebra.Shape.Failure("@Representable requires a struct") }
         let shape = try shape(of: structure)
         let cases = shape.properties.fields.map { "case \($0.name)" }.joined(separator: "\n")
         return [DeclSyntax(stringLiteral: "@Finite\n\(shape.access)enum \(structure.name.text)Index: Finite::Finite.Enumerable, Swift.CaseIterable, Swift.Sendable { \(cases) }")]

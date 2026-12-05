@@ -17,8 +17,8 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/foldable", branch: "main"),
-        .package(url: "https://github.com/rule-codes/finite", branch: "main"),
-        .package(url: "https://github.com/rule-codes/algebra", branch: "main"),
+        .package(url: "https://github.com/rule-codes/finite", branch: "main", traits: [.defaults, "Syntax"]),
+        .package(url: "https://github.com/rule-codes/algebra", branch: "main", traits: [.defaults, "Syntax"]),
         .package(url: "https://github.com/swiftlang/swift-syntax.git", "604.0.0"..<"605.0.0"),
     ],
     targets: [
@@ -80,7 +80,7 @@ let package = Package(
             dependencies: [
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
-                .product(name: "Type Algebra Syntax", package: "algebra"),
+                .product(name: "Algebra Shape Macro Support", package: "algebra"),
             ]
         ),
         .target(
@@ -104,7 +104,7 @@ let package = Package(
             dependencies: [
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
-                .product(name: "Type Algebra Syntax", package: "algebra"),
+                .product(name: "Algebra Shape Macro Support", package: "algebra"),
             ]
         ),
         .target(name: "Traversal Support", dependencies: []),
@@ -128,13 +128,13 @@ let package = Package(
             dependencies: [
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
-                .product(name: "Type Algebra Syntax", package: "algebra"),
+                .product(name: "Algebra Shape Macro Support", package: "algebra"),
             ]
         ),
         .target(
             name: "Functor Macro Core",
             dependencies: [
-                .product(name: "Type Algebra Syntax", package: "algebra"),
+                .product(name: "Algebra Shape Macro Support", package: "algebra"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
             ]
@@ -161,7 +161,7 @@ let package = Package(
         .target(
             name: "Functor Base Macro Core",
             dependencies: [
-                .product(name: "Type Algebra Syntax", package: "algebra"),
+                .product(name: "Algebra Shape Macro Support", package: "algebra"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
             ]

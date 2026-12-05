@@ -1,11 +1,11 @@
 public import SwiftSyntax
 import SwiftSyntaxBuilder
-import Type_Algebra_Syntax
+import Algebra_Shape_Macro_Support
 
 public enum Derivation {
     private enum Effect: String, CaseIterable { case optional, result, sequential }
-    private static func expression(_ type: Type.Syntax.Expression, value: String, parameter: String, effect: Effect) throws -> String {
-        try Type.Syntax.Traversal.interpret(
+    private static func expression(_ type: Algebra.Shape.Syntax.Expression, value: String, parameter: String, effect: Effect) throws -> String {
+        try Algebra.Shape.Syntax.Traversal.interpret(
             type,
             value: value,
             parameter: parameter,
@@ -49,11 +49,11 @@ public enum Derivation {
     public static func members(of declaration: some DeclGroupSyntax) throws -> [DeclSyntax] {
         let parameter: String
         let name: String
-        let access = Type.Syntax.Recursion.access(of: declaration)
-        let fields: [(label: String?, value: String, type: Type.Syntax.Expression)]
+        let access = Algebra.Shape.Syntax.Recursion.access(of: declaration)
+        let fields: [(label: String?, value: String, type: Algebra.Shape.Syntax.Expression)]
         let enumeration: EnumDeclSyntax?
         if let structure = declaration.as(StructDeclSyntax.self) {
-            let shape = try Type.Syntax.Product(structure, arity: 1)
+            let shape = try Algebra.Shape.Syntax.Product(structure, arity: 1)
             parameter = shape.parameters[0]
             name = structure.name.text
             enumeration = nil
@@ -66,11 +66,11 @@ public enum Derivation {
             enumeration = value
             fields = []
         } else {
-            throw Type.Failure("@Traversable requires a struct or enum with one unconstrained parameter")
+            throw Algebra.Shape.Failure("@Traversable requires a struct or enum with one unconstrained parameter")
         }
         let target = "\(name)<Mapped>"
         return try Effect.allCases.map { effect in
-            func body(_ fields: [(label: String?, value: String, type: Type.Syntax.Expression)], constructor: String) throws -> String {
+            func body(_ fields: [(label: String?, value: String, type: Algebra.Shape.Syntax.Expression)], constructor: String) throws -> String {
                 let expressions = try fields.map { try expression($0.type, value: $0.value, parameter: parameter, effect: effect) }
                 let result =
                     constructor
@@ -94,11 +94,11 @@ public enum Derivation {
             }
             let implementation: String
             if let enumeration {
-                let arms = try Type.Syntax.Recursion.elements(of: enumeration).map { item -> String in
-                    let payloads = Type.Syntax.Recursion.parameters(of: item)
+                let arms = try Algebra.Shape.Syntax.Recursion.elements(of: enumeration).map { item -> String in
+                    let payloads = Algebra.Shape.Syntax.Recursion.parameters(of: item)
                     let pattern = payloads.isEmpty ? ".\(item.name.text)" : "let .\(item.name.text)(" + payloads.indices.map { "value\($0)" }.joined(separator: ", ") + ")"
                     let fields = payloads.enumerated().map {
-                        (label: Type.Syntax.Recursion.label(of: $0.element), value: "value\($0.offset)", type: Type.Syntax.Expression($0.element.type, parameters: [parameter]))
+                        (label: Algebra.Shape.Syntax.Recursion.label(of: $0.element), value: "value\($0.offset)", type: Algebra.Shape.Syntax.Expression($0.element.type, parameters: [parameter]))
                     }
                     return "case \(pattern):\n" + (try body(fields, constructor: ".\(item.name.text)"))
                 }
