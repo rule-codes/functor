@@ -1,5 +1,5 @@
-import SwiftSyntax
 import Algebra_Shape_Macro_Support
+import SwiftSyntax
 
 enum Derivation {}
 

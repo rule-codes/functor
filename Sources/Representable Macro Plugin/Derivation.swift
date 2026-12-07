@@ -1,6 +1,6 @@
+import Algebra_Shape_Macro_Support
 import SwiftSyntax
 import SwiftSyntaxBuilder
-import Algebra_Shape_Macro_Support
 
 enum Derivation {}
 
@@ -14,7 +14,7 @@ extension Derivation {
             }
             let element: String
             if structure.genericParameterClause != nil {
-                element = try Algebra.Shape.Syntax.Product.init(structure, arity: Cardinal(1), memberwise: .waived).parameters[0]
+                element = try Algebra.Shape.Syntax.Product(structure, arity: Cardinal.one, memberwise: .waived).parameters[0]
             } else {
                 guard let first = properties.fields.first else {
                     throw Algebra.Shape.Failure("@Representable requires an element type; use a generic parameter for an empty product")

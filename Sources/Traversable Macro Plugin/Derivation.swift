@@ -1,6 +1,6 @@
+import Algebra_Shape_Macro_Support
 import SwiftSyntax
 import SwiftSyntaxBuilder
-import Algebra_Shape_Macro_Support
 
 enum Derivation {
 }
