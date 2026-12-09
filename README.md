@@ -1,6 +1,6 @@
 # functor
 
-Use this package when you need a structural mapping operation on your own type and would rather derive it than write it by hand. Attach `@Functor` to a struct or enum generic over one element to get a covariant `map`; `@Invariant` to a struct whose element also occurs in input position (for example a stored `(A) -> A`) to get `imap`; `@Traversable` to map with an effect that can fail or suspend; `@Representable` to a fixed product of same-typed coordinates to get an index enum and the conversion to and from a function over it; and `@FunctorBase` to a recursive enum to get its one-layer `Base<Recursive>` functor. To reduce a structure to a summary instead, use `@Foldable` from the sibling swift-foldable.
+Use this package when you need a structural mapping operation on your own type and would rather derive it than write it by hand. Attach `@Functor` to a struct or enum generic over one element to get a covariant `map`; `@Invariant` to a struct whose element also occurs in input position (for example a stored `(A) -> A`) to get `imap`; `@Traversable` to map with an effect that can fail or suspend; `@Representable` to a fixed product of same-typed coordinates to get an index enum and the conversion to and from a function over it; and `@FunctorBase` to a recursive enum to get its one-layer `Base<Recursive>` functor. To reduce a structure to a summary instead, use `@Foldable` from the sibling foldable.
 
 ## Laws
 
