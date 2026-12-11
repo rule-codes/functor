@@ -5,7 +5,6 @@ import SwiftSyntaxBuilder
 enum Derivation {}
 
 extension Derivation {
-    // WHY: Algebra Shape Macro Support throws untyped; it throws only Algebra.Shape.Failure.
     private static func shape(of structure: StructDeclSyntax) throws(Algebra.Shape.Failure) -> (properties: Algebra.Shape.Syntax.Properties, element: String, access: String, labels: [String?]) {
         do {
             let properties = Algebra.Shape.Syntax.Properties(structure)

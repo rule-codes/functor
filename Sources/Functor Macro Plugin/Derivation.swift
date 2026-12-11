@@ -11,7 +11,6 @@ extension Derivation {
         } catch { return [DeclSyntax(stringLiteral: "#error(\(String(reflecting: "@Functor " + String(describing: error))))")] }
     }
 
-    // WHY: Algebra Shape Macro Support throws untyped; it throws only Algebra.Shape.Failure.
     private static func members(of declaration: some DeclGroupSyntax) throws(Algebra.Shape.Failure) -> [DeclSyntax] {
         do {
             return try Algebra.Shape.Syntax.Mapping.members(

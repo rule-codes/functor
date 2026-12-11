@@ -7,7 +7,6 @@ enum Derivation {
 
 extension Derivation {
     private enum Effect: String, CaseIterable { case optional, result, sequential }
-    // WHY: Algebra Shape Macro Support throws untyped; it throws only Algebra.Shape.Failure.
     private static func expression(_ type: Algebra.Shape.Syntax.Expression, value: String, parameter: String, effect: Effect) throws(Algebra.Shape.Failure) -> String {
         do {
             return try Algebra.Shape.Syntax.Traversal.interpret(
@@ -134,7 +133,6 @@ extension Derivation {
         return declarations
     }
 
-    // WHY: Algebra Shape Macro Support throws untyped; it throws only Algebra.Shape.Failure.
     private static func product(_ structure: StructDeclSyntax) throws(Algebra.Shape.Failure) -> Algebra.Shape.Syntax.Product {
         do { return try Algebra.Shape.Syntax.Product(structure, arity: 1) } catch {
             throw (error as? Algebra.Shape.Failure) ?? Algebra.Shape.Failure(String(describing: error))
