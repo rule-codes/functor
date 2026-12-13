@@ -13,6 +13,9 @@ let package = Package(
         .library(name: "Functor", targets: ["Functor"]),
         .library(name: "Functor Base Macro", targets: ["Functor Base Macro"]),
     ],
+    traits: [
+        .trait(name: "Finite", description: "The @Representable macro, which derives through finite's @Finite")
+    ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/foldable", branch: "main"),

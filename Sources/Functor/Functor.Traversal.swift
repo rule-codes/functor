@@ -54,6 +54,3 @@ extension Functor.Traversal {
         return try await transform(value)
     }
 }
-
-@available(*, deprecated, renamed: "Functor.Traversal")
-public typealias Traversal = Functor.Traversal
