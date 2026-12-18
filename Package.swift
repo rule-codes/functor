@@ -59,7 +59,8 @@ let package = Package(
             name: "Representable Macro",
             dependencies: [
                 .target(name: "Representable Macro Plugin"),
-                .product(name: "Finite Macro", package: "finite"),
+                .target(name: "Functor"),
+                .product(name: "Finite Macro", package: "finite", condition: .when(traits: ["Finite"])),
             ]
         ),
         .macro(
