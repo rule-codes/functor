@@ -63,7 +63,7 @@ private enum Failure: Swift.Error { case stop }
     #expect(twice?.nested.elementsEqual(once!.nested) == true)
     #expect(twice?.tail.0 == once?.tail.0)
 }
-@Test func `sequential traversal retains order and stops on throw`() async {
+@Test(.timeLimit(.minutes(1))) func `sequential traversal retains order and stops on throw`() async {
     let input = Batch(nested: [1, nil, 2], tail: (3, nil), label: "x")
     var visits: [Int] = []
     do {
