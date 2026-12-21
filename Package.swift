@@ -7,7 +7,7 @@ let package = Package(
     name: "functor",
     platforms: [.macOS(.v27), .iOS(.v27), .tvOS(.v27), .watchOS(.v27), .visionOS(.v27)],
     products: [
-        .library(name: "Functor Representable Macro", targets: ["Representable Macro"]),
+        .library(name: "Functor Representable Macro", targets: ["Functor Representable Macro"]),
         .library(name: "Functor Traversable Macro", targets: ["Traversable Macro"]),
         .library(name: "Functor Invariant Macro", targets: ["Invariant Macro"]),
         .library(name: "Functor", targets: ["Functor"]),
@@ -25,9 +25,9 @@ let package = Package(
     ],
     targets: [
         .testTarget(
-            name: "Representable Macro Tests",
+            name: "Functor Representable Macro Tests",
             dependencies: [
-                .target(name: "Representable Macro"),
+                .target(name: "Functor Representable Macro"),
                 .target(name: "Functor"),
             ]
         ),
@@ -44,7 +44,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Functor"),
                 .target(name: "Traversable Macro"),
-                .target(name: "Representable Macro"),
+                .target(name: "Functor Representable Macro"),
             ],
             path: "Tests/Support"
         ),
@@ -56,7 +56,7 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Representable Macro",
+            name: "Functor Representable Macro",
             dependencies: [
                 .target(name: "Representable Macro Plugin"),
                 .target(name: "Functor"),

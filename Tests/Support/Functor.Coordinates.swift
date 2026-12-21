@@ -1,6 +1,6 @@
 #if Finite
     public import Functor
-    public import Representable_Macro
+    public import Functor_Representable_Macro
     public import Traversable_Macro
 
     extension Functor {

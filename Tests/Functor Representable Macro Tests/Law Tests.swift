@@ -1,6 +1,6 @@
 #if Finite
     import Functor
-    import Representable_Macro
+    import Functor_Representable_Macro
     import Testing
 
     @Representable @Functor private struct Triple<A> {
