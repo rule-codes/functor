@@ -154,6 +154,7 @@ extension Derivation {
             let method: String
             switch effect {
             case .optional: method = "traverseOptional<\(names.mapped)>(_ transform: (\(parameter)) -> \(names.mapped)?) -> \(target)?"
+
             case .result:
                 method =
                     "traverseResult<\(names.mapped), \(names.failure): Swift::Error>(_ transform: (\(parameter)) -> Swift::Result<\(names.mapped), \(names.failure)>) -> Swift::Result<\(target), \(names.failure)>"
