@@ -30,7 +30,7 @@ private struct Optional {}
 
 @Traversable private struct Homonyms<A> {
     let value: A
-    let error: Error
+    let error: Functor_Tests.Error
     let result: Result
     let optional: Optional
 }
