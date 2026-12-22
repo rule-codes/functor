@@ -15,7 +15,7 @@ private func declaration<Node: DeclSyntaxProtocol>(_ source: String, as type: No
 @Test func `the refusal of a class names the declarations that are accepted`() throws {
     let source = try declaration("class C<A> {}", as: ClassDeclSyntax.self)
     do {
-        _ = try Functor_Macro_Plugin.Macro.expansion(
+        _ = try Functor_Macro_Plugin::Macro.expansion(
             of: "@Functor",
             providingMembersOf: source,
             conformingTo: [],
@@ -30,10 +30,10 @@ private func declaration<Node: DeclSyntaxProtocol>(_ source: String, as type: No
 @Test(arguments: ["count", "values"])
 func `a coordinate named like a derived member is refused`(name: String) throws {
     let source = try declaration("struct S { let \(name): Int; let other: Int }", as: StructDeclSyntax.self)
-    #expect(throws: (any Swift.Error).self) { try Representable_Macro_Plugin.Derivation.members(of: source) }
+    #expect(throws: (any Swift.Error).self) { try Representable_Macro_Plugin::Derivation.members(of: source) }
 }
 
 @Test func `a struct that suppresses Copyable is refused`() throws {
     let source = try declaration("struct S: ~Copyable { let left: Int; let right: Int }", as: StructDeclSyntax.self)
-    #expect(throws: (any Swift.Error).self) { try Representable_Macro_Plugin.Derivation.members(of: source) }
+    #expect(throws: (any Swift.Error).self) { try Representable_Macro_Plugin::Derivation.members(of: source) }
 }
