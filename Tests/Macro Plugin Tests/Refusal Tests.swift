@@ -14,8 +14,8 @@ private func declaration<Node: DeclSyntaxProtocol>(_ source: String, as type: No
 
 @Test func `the refusal of a class names the declarations that are accepted`() throws {
     let source = try declaration("class C<A> {}", as: ClassDeclSyntax.self)
-    do {
-        _ = try Functor_Macro_Plugin.Macro.expansion(
+    do throws(MacroExpansionErrorMessage) {
+        _ = try Functor_Macro_Plugin::Macro.expansion(
             of: "@Functor",
             providingMembersOf: source,
             conformingTo: [],
