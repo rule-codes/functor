@@ -125,6 +125,7 @@ let package = Package(
             dependencies: [
                 .product(name: "Algebra Test Support", package: "algebra"),
                 .product(name: "Cardinal", package: "cardinal"),
+                .target(name: "Traversable Macro"),
                 .target(name: "Functor"),
                 .target(name: "Functor Test Support"),
             ]
@@ -147,6 +148,27 @@ let package = Package(
             ]
         ),
         .testTarget(
+            name: "Default Isolation Tests",
+            dependencies: [
+                .target(name: "Functor"),
+                .target(name: "Traversable Macro"),
+                .target(name: "Functor Representable Macro"),
+            ],
+            swiftSettings: [.defaultIsolation(MainActor.self)]
+        ),
+        .testTarget(
+            name: "Macro Plugin Tests",
+            dependencies: [
+                .target(name: "Functor Macro Plugin"),
+                .target(name: "Representable Macro Plugin"),
+                .product(name: "SwiftParser", package: "swift-syntax"),
+                .product(name: "SwiftSyntax", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacroExpansion", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+            ]
+        ),
+        .testTarget(
             name: "Functor Base Macro Tests",
             dependencies: [.target(name: "Functor Base Macro")]
         ),
@@ -154,6 +176,7 @@ let package = Package(
     swiftLanguageModes: [.v6]
 )
 
+// `Default Isolation Tests` stands for a user who leaves the upcoming features off.
 for target in package.targets where ![.system, .binary, .plugin, .macro].contains(target.type) {
     target.swiftSettings =
         (target.swiftSettings ?? []) + [

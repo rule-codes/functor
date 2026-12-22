@@ -12,14 +12,10 @@ extension Derivation {
     }
 
     private static func members(of declaration: some DeclGroupSyntax) throws(Algebra.Shape.Failure) -> [DeclSyntax] {
-        do {
-            return try Algebra.Shape.Syntax.Mapping.members(
-                of: declaration,
-                method: "map",
-                parameters: [.init("Mapped", forward: "transform")]
-            )
-        } catch {
-            throw (error as? Algebra.Shape.Failure) ?? Algebra.Shape.Failure(String(describing: error))
-        }
+        return try Algebra.Shape.Syntax.Mapping.members(
+            of: declaration,
+            method: "map",
+            parameters: [.init("Mapped", forward: "transform")]
+        )
     }
 }

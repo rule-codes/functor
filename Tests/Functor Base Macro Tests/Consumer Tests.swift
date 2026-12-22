@@ -16,3 +16,23 @@ func `derived base functor maps recursive positions`() {
         return
     }
 }
+
+struct Recursive {
+    let value: Int
+}
+
+@FunctorBase
+private indirect enum Named {
+    case leaf(Recursive)
+    case node(Named)
+}
+
+@Test
+func `a payload type named Recursive is not taken for the recursion`() {
+    let layer = Named.Base<Int>.leaf(Recursive(value: 5)).map { $0 + 1 }
+
+    guard case .leaf(let payload) = layer, payload.value == 5 else {
+        Issue.record("the payload was mapped as a recursive position")
+        return
+    }
+}

@@ -15,7 +15,7 @@ extension Macro {
         }
         guard let declaration = declaration.as(StructDeclSyntax.self) else {
             throw MacroExpansionErrorMessage(
-                "@Functor applies to a generic struct declaration only."
+                "@Functor applies to a generic struct or enum declaration only."
             )
         }
         return Derivation.expansion(of: declaration)
