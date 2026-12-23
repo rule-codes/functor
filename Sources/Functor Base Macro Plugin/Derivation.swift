@@ -11,6 +11,7 @@ extension Derivation {
         }
         let access = Algebra.Shape.Syntax.Recursion.access(of: declaration, in: lexicalContext)
         let cases = Algebra.Shape.Syntax.Recursion.elements(of: declaration)
+            .filter { !Algebra.Shape.Syntax.Recursion.isUnavailable($0) }
         let recursive = Algebra.Shape.Syntax.Member.unused("Recursive", in: declaration)
         let declarations = cases.map { element in
             let parameters = Algebra.Shape.Syntax.Recursion.parameters(of: element).map { parameter in
