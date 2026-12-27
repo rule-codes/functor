@@ -22,9 +22,11 @@ extension Derivation {
                 guard let label = Algebra.Shape.Syntax.Recursion.label(of: parameter) else { return type }
                 return "\(label): \(type)"
             }.joined(separator: ", ")
-            return parameters.isEmpty
+            let line =
+                parameters.isEmpty
                 ? "case \(element.name.text)"
                 : "case \(element.name.text)(\(parameters))"
+            return (Algebra.Shape.Syntax.Recursion.introductions(of: element) + [line]).joined(separator: "\n")
         }.joined(separator: "\n")
 
         return [

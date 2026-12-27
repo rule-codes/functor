@@ -177,7 +177,12 @@ let package = Package(
         ),
         .testTarget(
             name: "Functor Base Macro Tests",
-            dependencies: [.target(name: "Functor Base Macro")]
+            dependencies: [
+                .target(name: "Functor Base Macro"),
+                .target(name: "Functor Base Macro Plugin"),
+                .product(name: "SwiftParser", package: "swift-syntax"),
+                .product(name: "SwiftSyntax", package: "swift-syntax"),
+            ]
         ),
     ],
     swiftLanguageModes: [.v6]
