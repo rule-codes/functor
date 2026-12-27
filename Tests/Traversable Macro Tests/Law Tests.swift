@@ -75,3 +75,15 @@ private enum Failure: Swift.Error { case stop }
         Issue.record("Expected failure")
     } catch { #expect(visits.elementsEqual([1, 2])) }
 }
+@Test(.timeLimit(.minutes(1))) func `sequential traversal that succeeds keeps every position in order`() async {
+    let input = Batch(nested: [1, nil, 2], tail: (3, 4), label: "kept")
+    var visits: [Int] = []
+    let result = await input.traverseSequential { value in
+        visits.append(value)
+        return String(value)
+    }
+    #expect(visits == [1, 2, 3, 4])
+    #expect(result.nested == ["1", nil, "2"])
+    #expect(result.tail == ("3", "4"))
+    #expect(result.label == "kept")
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "place": "Sources/Functor Base Macro Plugin/Derivation.swift parsed unseen",
+    "digest": "0bff64f07075fdda-51ca80eac97df320",
+    "claim": "safe",
+    "reason": "DeclSyntax(stringLiteral:) takes every String: the parser of swift-syntax gives a tree for any text and marks what is wrong inside it. The text handed over is the #error line that base(of:in:) writes in this file, its message escaped by String(reflecting:), or the text of the enum Base written there.",
+    "writer": 10058
+  },
+  {
+    "place": "Sources/Functor Macro Plugin/Derivation.swift parsed unseen",
+    "digest": "b67798cc05af13b8-ee7cec2d4e926559",
+    "claim": "safe",
+    "reason": "DeclSyntax(stringLiteral:) takes every String: the parser of swift-syntax gives a tree for any text and marks what is wrong inside it. The text handed over is the #error line that expansion(of:) writes in this file, its message escaped by String(reflecting:).",
+    "writer": 10058
+  },
+  {
+    "place": "Sources/Representable Macro Plugin/Derivation.swift parsed unseen",
+    "digest": "983ba519b820a37e-f6262515609e462e",
+    "claim": "safe",
+    "reason": "DeclSyntax(stringLiteral:) takes every String: the parser of swift-syntax gives a tree for any text and marks what is wrong inside it. The text handed over is one of the four members that members(of:) writes in this file, or the index enum that index(of:) writes there.",
+    "writer": 10058
+  },
+  {
+    "place": "Sources/Traversable Macro Plugin/Derivation.swift parsed unseen",
+    "digest": "7db0cab6a1aebccb-f28f415991d90761",
+    "claim": "safe",
+    "reason": "DeclSyntax(stringLiteral:) takes every String: the parser of swift-syntax gives a tree for any text and marks what is wrong inside it. The text handed over is one of the three traversal methods that members(of:) writes in this file.",
+    "writer": 10058
+  }
+]
