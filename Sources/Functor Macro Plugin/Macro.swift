@@ -1,3 +1,4 @@
+import Algebra_Shape_Syntax
 import SwiftSyntax
 import SwiftSyntaxMacros
 
@@ -9,12 +10,12 @@ extension Macro {
         providingMembersOf declaration: some DeclGroupSyntax,
         conformingTo _: [TypeSyntax],
         in _: some MacroExpansionContext
-    ) throws(MacroExpansionErrorMessage) -> [DeclSyntax] {
+    ) throws(Algebra.Shape.Failure) -> [DeclSyntax] {
         if let enumeration = declaration.as(EnumDeclSyntax.self) {
             return Derivation.expansion(of: enumeration)
         }
         guard let declaration = declaration.as(StructDeclSyntax.self) else {
-            throw MacroExpansionErrorMessage(
+            throw Algebra.Shape.Failure(
                 "@Functor applies to a generic struct or enum declaration only."
             )
         }

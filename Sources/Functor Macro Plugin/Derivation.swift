@@ -8,8 +8,10 @@ extension Derivation {
     static func expansion(of declaration: some DeclGroupSyntax) -> [DeclSyntax] {
         do throws(Algebra.Shape.Failure) {
             return try members(of: declaration)
-        } catch { return [DeclSyntax(stringLiteral: "#error(\(String(reflecting: "@Functor " + String(describing: error))))")] }
+        } catch { return [parsed("#error(\(String(reflecting: "@Functor " + String(describing: error))))")] }
     }
+
+    private static func parsed(_ source: String) -> DeclSyntax { DeclSyntax(stringLiteral: source) }
 
     private static func members(of declaration: some DeclGroupSyntax) throws(Algebra.Shape.Failure) -> [DeclSyntax] {
         return try Algebra.Shape.Syntax.Mapping.members(

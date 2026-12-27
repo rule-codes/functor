@@ -11,8 +11,9 @@ extension Derivation {
             throw Algebra.Shape.Failure(properties.diagnostics.joined(separator: "; "))
         }
         let element: String
-        if structure.genericParameterClause != nil {
-            element = try Algebra.Shape.Syntax.Product(structure, arity: Cardinal.one, memberwise: .waived).parameters[0]
+        if let parameter = structure.genericParameterClause?.parameters.first {
+            _ = try Algebra.Shape.Syntax.Product(structure, arity: Cardinal.one, memberwise: .waived)
+            element = parameter.name.text
         } else {
             guard let first = properties.fields.first else {
                 throw Algebra.Shape.Failure("@Representable requires an element type; use a generic parameter for an empty product")
@@ -76,31 +77,31 @@ extension Derivation {
         let arms = members.map { "case .\($0): return self.\($0)" }.joined(separator: "\n")
         let arguments = zip(members, shape.labels).map { member, label in "\(label.map { "\($0): " } ?? "")value(.\(member))" }.joined(separator: ", ")
         return [
-            DeclSyntax(
-                stringLiteral: """
-                    \(shape.access)var values: LazyMapCollection<Index.AllCases, \(parameter)> {
-                        Index.allCases.lazy.map(self.index)
-                    }
-                    """
+            parsed(
+                """
+                \(shape.access)var values: LazyMapCollection<Index.AllCases, \(parameter)> {
+                    Index.allCases.lazy.map(self.index)
+                }
+                """
             ),
-            DeclSyntax(
-                stringLiteral: """
-                    \(shape.access)typealias Index = \(indexName(of: structure))
-                    """
+            parsed(
+                """
+                \(shape.access)typealias Index = \(indexName(of: structure))
+                """
             ),
-            DeclSyntax(
-                stringLiteral: """
-                    \(shape.access)func index(_ coordinate: Index) -> \(parameter) {
-                        \(fields.isEmpty ? "" : "switch coordinate { \(arms) }")
-                    }
-                    """
+            parsed(
+                """
+                \(shape.access)func index(_ coordinate: Index) -> \(parameter) {
+                    \(fields.isEmpty ? "" : "switch coordinate { \(arms) }")
+                }
+                """
             ),
-            DeclSyntax(
-                stringLiteral: """
-                    \(shape.access)static func tabulate(_ value: (Index) -> \(parameter)) -> Self {
-                        Self(\(arguments))
-                    }
-                    """
+            parsed(
+                """
+                \(shape.access)static func tabulate(_ value: (Index) -> \(parameter)) -> Self {
+                    Self(\(arguments))
+                }
+                """
             ),
         ]
     }
@@ -112,6 +113,7 @@ extension Derivation {
         guard let structure = declaration.as(StructDeclSyntax.self) else { throw Algebra.Shape.Failure("@Representable requires a struct") }
         let shape = try shape(of: structure)
         let cases = shape.properties.fields.map { "case \($0.name)" }.joined(separator: "\n")
-        return [DeclSyntax(stringLiteral: "@Finite\nnonisolated \(shape.access)enum \(indexName(of: structure)): Finite::Finite.Enumerable, Swift.CaseIterable, Swift.Sendable { \(cases) }")]
+        return [parsed("@Finite\nnonisolated \(shape.access)enum \(indexName(of: structure)): Finite::Finite.Enumerable, Swift.CaseIterable, Swift.Sendable { \(cases) }")]
     }
+    private static func parsed(_ source: String) -> DeclSyntax { DeclSyntax(stringLiteral: source) }
 }

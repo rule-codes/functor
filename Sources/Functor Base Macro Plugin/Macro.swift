@@ -1,3 +1,4 @@
+import Algebra_Shape_Syntax
 import SwiftSyntax
 import SwiftSyntaxMacros
 
@@ -9,9 +10,9 @@ extension Macro {
         providingMembersOf declaration: some DeclGroupSyntax,
         conformingTo _: [TypeSyntax],
         in context: some MacroExpansionContext
-    ) throws(MacroExpansionErrorMessage) -> [DeclSyntax] {
+    ) throws(Algebra.Shape.Failure) -> [DeclSyntax] {
         guard let declaration = declaration.as(EnumDeclSyntax.self) else {
-            throw MacroExpansionErrorMessage(
+            throw Algebra.Shape.Failure(
                 "@FunctorBase applies to an enum declaration only."
             )
         }

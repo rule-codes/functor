@@ -7,7 +7,7 @@ enum Derivation {}
 extension Derivation {
     static func base(of declaration: EnumDeclSyntax, in lexicalContext: [Syntax]) -> [DeclSyntax] {
         do throws(Algebra.Shape.Failure) { try Algebra.Shape.Syntax.Recursion.validate(declaration, in: lexicalContext) } catch {
-            return [DeclSyntax(stringLiteral: "#error(\(String(reflecting: String(describing: error))))")]
+            return [parsed("#error(\(String(reflecting: String(describing: error))))")]
         }
         let access = Algebra.Shape.Syntax.Recursion.access(of: declaration, in: lexicalContext)
         let cases = Algebra.Shape.Syntax.Recursion.elements(of: declaration)
@@ -28,15 +28,19 @@ extension Derivation {
         }.joined(separator: "\n")
 
         return [
-            """
-            @Functor
-            \(raw: access)enum Base<\(raw: recursive)> {
-                \(raw: declarations)
+            parsed(
+                """
+                @Functor
+                \(access)enum Base<\(recursive)> {
+                    \(declarations)
 
-            }
-            """
+                }
+                """
+            )
         ]
     }
+
+    private static func parsed(_ source: String) -> DeclSyntax { DeclSyntax(stringLiteral: source) }
 }
 
 private final class Qualification: SyntaxRewriter {

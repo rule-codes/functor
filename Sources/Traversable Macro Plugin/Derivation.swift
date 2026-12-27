@@ -41,12 +41,12 @@ extension Derivation {
                 }
                 switch effect {
                 case .optional:
-                    return "({ () -> \(target)? in " + parts.enumerated().map { "guard let \(bound[$0.offset]) = \($0.element) else { return nil }" }.joined(separator: "\n")
+                    return "({ () -> \(target)? in " + zip(bound, parts).map { "guard let \($0) = \($1) else { return nil }" }.joined(separator: "\n")
                         + "\nreturn .some(\(tuple(bound))) })()"
 
                 case .result:
                     return "Swift::Result<\(target), \(names.failure)> { () throws(\(names.failure)) in "
-                        + parts.enumerated().map { "let \(bound[$0.offset]) = try (\($0.element)).get()" }.joined(separator: "\n")
+                        + zip(bound, parts).map { "let \($0) = try (\($1)).get()" }.joined(separator: "\n")
                         + "\nreturn \(tuple(bound)) }"
 
                 case .sequential: return tuple(parts)
@@ -61,14 +61,14 @@ extension Derivation {
         let access = Algebra.Shape.Syntax.Recursion.access(of: declaration)
         let fields: [(label: String?, value: String, type: Algebra.Shape.Syntax.Expression, recursive: Bool)]
         let enumeration: EnumDeclSyntax?
-        if let structure = declaration.as(StructDeclSyntax.self) {
+        if let structure = declaration.as(StructDeclSyntax.self), let first = structure.genericParameterClause?.parameters.first {
             let shape = try Algebra.Shape.Syntax.Product(structure, arity: 1)
-            parameter = shape.parameters[0]
+            parameter = first.name.text
             name = structure.name.text
             enumeration = nil
-            fields = shape.properties.fields.enumerated().map {
-                let member = Algebra.Shape.Syntax.Member.unescaped($0.element.name)
-                return (label: member, value: "self.\(member)", type: shape.fields[$0.offset], recursive: false)
+            fields = zip(shape.properties.fields, shape.fields).map { field, type in
+                let member = Algebra.Shape.Syntax.Member.unescaped(field.name)
+                return (label: member, value: "self.\(member)", type: type, recursive: false)
             }
         } else if let value = declaration.as(EnumDeclSyntax.self), let generics = value.genericParameterClause,
             generics.parameters.count == 1, let first = generics.parameters.first, first.inheritedType == nil, value.genericWhereClause == nil
@@ -106,21 +106,21 @@ extension Derivation {
                             + fields.enumerated().map { index, field in
                                 (field.label.map { "\($0): " } ?? "") + "field\(index)"
                             }.joined(separator: ", ") + ")")
-                let annotations = fields.map { field in
-                    ["Void", "()", "Swift.Void"].contains(field.type.spelling(replacing: [:])) ? ": Void" : ""
+                let bindings = fields.enumerated().map { index, field in
+                    "let field\(index)" + (["Void", "()", "Swift.Void"].contains(field.type.spelling(replacing: [:])) ? ": Void" : "")
                 }
                 switch effect {
                 case .optional:
-                    return expressions.enumerated().map { "guard let field\($0.offset)\(annotations[$0.offset]) = \($0.element) else { return nil }" }.joined(separator: "\n")
+                    return zip(bindings, expressions).map { "guard \($0) = \($1) else { return nil }" }.joined(separator: "\n")
                         + "\nreturn .some(\(result))"
 
                 case .result:
                     return "return Swift::Result<\(target), \(names.failure)> { () throws(\(names.failure)) in\n"
-                        + expressions.enumerated().map { "let field\($0.offset)\(annotations[$0.offset]) = try (\($0.element)).get()" }.joined(separator: "\n")
+                        + zip(bindings, expressions).map { "\($0) = try (\($1)).get()" }.joined(separator: "\n")
                         + "\nreturn \(result)\n}"
 
                 case .sequential:
-                    return expressions.enumerated().map { "let field\($0.offset)\(annotations[$0.offset]) = \($0.element)" }.joined(separator: "\n") + "\nreturn \(result)"
+                    return zip(bindings, expressions).map { "\($0) = \($1)" }.joined(separator: "\n") + "\nreturn \(result)"
                 }
             }
             let implementation: String
@@ -129,14 +129,13 @@ extension Derivation {
                 for item in Algebra.Shape.Syntax.Recursion.elements(of: enumeration) {
                     let element = Algebra.Shape.Syntax.Member.unescaped(item.name.text)
                     let payloads = Algebra.Shape.Syntax.Recursion.parameters(of: item)
-                    let labels = payloads.map { Algebra.Shape.Syntax.Recursion.label(of: $0).map(Algebra.Shape.Syntax.Member.unescaped) }
                     let pattern =
                         payloads.isEmpty
                         ? ".\(element)"
                         : "let .\(element)(" + payloads.indices.map { "value\($0)" }.joined(separator: ", ") + ")"
                     let fields = try payloads.enumerated().map { payload throws(Algebra.Shape.Failure) in
                         (
-                            label: labels[payload.offset],
+                            label: Algebra.Shape.Syntax.Recursion.label(of: payload.element).map(Algebra.Shape.Syntax.Member.unescaped),
                             value: "value\(payload.offset)",
                             type: Algebra.Shape.Syntax.Expression(
                                 try Algebra.Shape.Syntax.Member.resolving(payload.element.type, in: enumeration),
@@ -163,8 +162,9 @@ extension Derivation {
                 method =
                     "traverseSequential<\(names.mapped), \(names.failure): Swift::Error>(_ transform: nonisolated(nonsending) (\(parameter)) async throws(\(names.failure)) -> \(names.mapped)) async throws(\(names.failure)) -> \(target)"
             }
-            declarations.append(DeclSyntax(stringLiteral: "\(access)func \(method) {\n\(implementation)\n}"))
+            declarations.append(parsed("\(access)func \(method) {\n\(implementation)\n}"))
         }
         return declarations
     }
+    private static func parsed(_ source: String) -> DeclSyntax { DeclSyntax(stringLiteral: source) }
 }
