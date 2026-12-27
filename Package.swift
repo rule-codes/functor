@@ -124,7 +124,7 @@ let package = Package(
             name: "Functor Tests",
             dependencies: [
                 .product(name: "Algebra Test Support", package: "algebra"),
-                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Finite"])),
                 .target(name: "Traversable Macro"),
                 .target(name: "Functor"),
                 .target(name: "Functor Test Support"),
