@@ -22,6 +22,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/finite", branch: "main", traits: [.defaults, "Syntax"]),
         .package(url: "https://github.com/rule-codes/algebra", branch: "main", traits: [.defaults, "Syntax"]),
         .package(url: "https://github.com/swiftlang/swift-syntax.git", "604.0.0"..<"605.0.0"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .testTarget(
@@ -37,6 +38,7 @@ let package = Package(
                 .target(name: "Traversable Macro"),
                 .target(name: "Functor"),
                 .product(name: "Foldable", package: "foldable"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .target(
@@ -128,6 +130,7 @@ let package = Package(
                 .target(name: "Traversable Macro"),
                 .target(name: "Functor"),
                 .target(name: "Functor Test Support"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .macro(
@@ -153,6 +156,7 @@ let package = Package(
                 .target(name: "Functor"),
                 .target(name: "Traversable Macro"),
                 .target(name: "Functor Representable Macro"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ],
             swiftSettings: [.defaultIsolation(MainActor.self)]
         ),

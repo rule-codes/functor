@@ -1,5 +1,6 @@
 import Foldable
 import Functor
+import Standard_Library_Extensions_Test_Support
 import Testing
 import Traversable_Macro
 
@@ -63,7 +64,7 @@ private enum Failure: Swift.Error { case stop }
     #expect(twice?.nested.elementsEqual(once!.nested) == true)
     #expect(twice?.tail.0 == once?.tail.0)
 }
-@Test(.timeLimit(.minutes(1))) func `sequential traversal retains order and stops on throw`() async {
+@Test(.hang) func `sequential traversal retains order and stops on throw`() async {
     let input = Batch(nested: [1, nil, 2], tail: (3, nil), label: "x")
     var visits: [Int] = []
     do {
@@ -75,7 +76,7 @@ private enum Failure: Swift.Error { case stop }
         Issue.record("Expected failure")
     } catch { #expect(visits.elementsEqual([1, 2])) }
 }
-@Test(.timeLimit(.minutes(1))) func `sequential traversal that succeeds keeps every position in order`() async {
+@Test(.hang) func `sequential traversal that succeeds keeps every position in order`() async {
     let input = Batch(nested: [1, nil, 2], tail: (3, 4), label: "kept")
     var visits: [Int] = []
     let result = await input.traverseSequential { value in
