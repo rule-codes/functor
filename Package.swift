@@ -12,6 +12,7 @@ let package = Package(
         .library(name: "Functor Invariant Macro", targets: ["Invariant Macro"]),
         .library(name: "Functor", targets: ["Functor"]),
         .library(name: "Functor Base Macro", targets: ["Functor Base Macro"]),
+        .library(name: "Functor Test Support", targets: ["Functor Test Support"]),
     ],
     traits: [
         .trait(name: "Finite", description: "The @Representable macro, which derives through finite's @Finite")
@@ -30,6 +31,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Functor Representable Macro"),
                 .target(name: "Functor"),
+                .target(name: "Functor Test Support"),
             ]
         ),
         .testTarget(
